@@ -162,13 +162,6 @@ function placeItems(itemType, count) {
 function createSimpleGrid() {
     console.log('🖼️ Creating grid with simple image handling...');
     
-    // First, test if we can access at least one image
-    const testImage = new Image();
-    testImage.src = GRASS_IMAGES[0];
-    
-    const canUseImages = imagesPreloaded && testImage.complete && testImage.naturalWidth > 0;
-    console.log(`Can use images? ${canUseImages}`);
-    
     for (let row = 0; row < BOARD_SIZE; row++) {
         for (let col = 0; col < BOARD_SIZE; col++) {
             const cell = document.createElement('div');
@@ -176,31 +169,17 @@ function createSimpleGrid() {
             cell.dataset.row = row;
             cell.dataset.col = col;
             
-            // SIMPLE SOLUTION: Always use gradient fallback first
-            cell.style.background = 'linear-gradient(145deg, #22c55e, #16a34a)';
+            // Pick a random grass image
+            const randomIndex = Math.floor(Math.random() * GRASS_IMAGES.length);
+            const grassSrc = GRASS_IMAGES[randomIndex];
             
-            // Then try to apply image if available
-            if (canUseImages) {
-                // Pick a random grass image
-                const randomIndex = Math.floor(Math.random() * GRASS_IMAGES.length);
-                const grassSrc = GRASS_IMAGES[randomIndex];
-                
-                // Create a new image to test
-                const imgTest = new Image();
-                imgTest.onload = () => {
-                    // Only apply if image loads successfully
-                    cell.style.backgroundImage = `url('${grassSrc}')`;
-                    cell.style.background = 'none';
-                    cell.dataset.grassType = randomIndex + 1;
-                    console.log(`🌿 Cell (${row},${col}) got grass image`);
-                };
-                imgTest.onerror = () => {
-                    console.log(`⚠️ Cell (${row},${col}) using fallback gradient`);
-                };
-                imgTest.src = grassSrc;
-            } else {
-                console.log(`🌿 Cell (${row},${col}) using fallback (no images available)`);
-            }
+            // Set background image directly - images are already preloaded
+            cell.style.backgroundImage = `url('${grassSrc}')`;
+            cell.style.backgroundSize = 'cover';
+            cell.style.backgroundPosition = 'center';
+            cell.dataset.grassType = randomIndex + 1;
+            
+            console.log(`🌿 Cell (${row},${col}) set to grass image ${randomIndex + 1}`);
             
             // Add title based on content
             const cellData = gameBoard[row][col];

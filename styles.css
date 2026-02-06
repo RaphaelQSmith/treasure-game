@@ -114,6 +114,13 @@ body {
     overflow: hidden;
 }
 
+/* Ensure background image displays properly */
+.cell[style*="backgroundImage"] {
+    background-size: cover !important;
+    background-position: center !important;
+    background-repeat: no-repeat !important;
+}
+
 .cell:hover {
     transform: scale(1.05);
     box-shadow: 0 12px 24px rgba(34, 197, 94, 0.3);
